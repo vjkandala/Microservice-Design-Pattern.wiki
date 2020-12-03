@@ -112,6 +112,8 @@ Database :
 	Query - View 
 	
 	Product and Order services will seperate DB but for Query will have seperate DB 
+        
+        For Query will have seperate DB, Product and Order DB is connected via events or database replications.
 
 3. Data Consistency - Has two parts : Eventual and Strong 
     
