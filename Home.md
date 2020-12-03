@@ -2,50 +2,50 @@ https://www.youtube.com/watch?v=uPndlp0kbok&list=PLq3uEqRnr_2EDsuxPboP9_WtVRR_Ta
 
 Monolithic :
 
-Easy to develop
-Simple Testing
-Easy to scale
-Less Technicality 
-Better to small scale apps
+* Easy to develop
+* Simple Testing
+* Easy to scale
+* Less Technicality 
+* Better to small scale apps
 
 Disadvantages :
 
-Limitation in size 
-Long time to release new features
-Even small change in one module needs to redeploy whole application 
-no fault tolerance 
-Reliability and availability 
+* Limitation in size 
+* Long time to release new features
+* Even small change in one module needs to redeploy whole application 
+* no fault tolerance 
+* Reliability and availability 
 
 Microservices : 
 
 Advanges : 
 
-Quick Response to change 
-Increase uptime 
-Loose coupling between services 
-can experiement with any technology
-Zero downtime
+* Quick Response to change 
+* Increase uptime 
+* Loose coupling between services 
+* can experiement with any technology
+* Zero downtime
 
 Disadvantages : 
-communication between the services 
-testing each service is challenge
+* communication between the services 
+* testing each service is challenge
 
 Design Principles :
 
-Independent/Autonomous - 
-Fault Tolerant 
-Observable - monitoring the services  
-Discoverable - 
-Domain Driven - Focus on Business, core domain and Domain logic
-Decentralisation - Database for each services
-High Cohesion - Each service need to do one thing - Single Resposibility principle (SRP ) 
-Single source of Truth - 
+* Independent/Autonomous - 
+* Fault Tolerant 
+* Observable - monitoring the services  
+* Discoverable - 
+* Domain Driven - Focus on Business, core domain and Domain logic
+* Decentralisation - Database for each services
+* High Cohesion - Each service need to do one thing - Single Resposibility principle (SRP ) 
+* Single source of Truth - 
 
 Our Services :
 
-Scalability 
-Availabilty
-Resilient to failures 
+* Scalability 
+* Availabilty
+* Resilient to failures 
 
 Patterns : 
 
