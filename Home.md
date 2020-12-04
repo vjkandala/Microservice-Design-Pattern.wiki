@@ -80,7 +80,7 @@ c. Service Mesh https://www.youtube.com/watch?v=u0-nWUL1I8g&list=PLq3uEqRnr_2EDs
 
 	 
    
-Database : 
+Database : Design
 
 1. Database per service : 
     As names says Databse per service
@@ -112,8 +112,6 @@ Database :
 	Query - View 
 	
 	Product and Order services will seperate DB but for Query will have seperate DB 
-        
-        For Query will have seperate DB, Product and Order DB is connected via events or database replications.
 
 3. Data Consistency - Has two parts : Eventual and Strong 
     
@@ -131,23 +129,174 @@ Database :
 
 6. 2 Phase commit : 
 
-   ACID - Atomicity, Consistency,Isolation and Durability 
+   ACID - 
+            Atomicity - Atomicity of the task doing.
+			Consistency - Consistent during saving
+			Isolation - Shouldnt be distributed by concurrent transaction
+			Durability - once commited should be persisted in DB 
 
    a. XA - Extended Architecture 
    b. Its pattern for distributed transaction
    c. ACID like global/distributed transaction processing
    d. Transaction Manager manages the transaction : 
 
-        Prepare for commit or abort 
-        perform the commit or abort 		
+        Prepare - Prepare
+        perform - Action
+
+	Transaction Manager will send message to all the services to prepare for commit and services will respond with YES/NO
+	Based on YES/NO, TransactionManager takes action to Abort or Save also TransactionManager will send Rollback to all services  
+	Action or Commit failure after YES, 
+
+    Disadvantages 
+
+    a. It will be holding the resources and locked unless and untill service responds in the prepare phase
+	b. Completly dependent on TransactionManager when only one transactionManager 
+	
+7. 	Saga Pattern : 
+    a. It's a way to manage data consistency across microservices in distributed transaction scanerios
+	b. It's a sequence of transaction that updates each service and publishes a message or event to trigger the next transaction
+	c. if any transaction is failed then saga publishes compensating transaciton to all services which are commited
+	
+	Compensable Transaction - Point of Failure where transaction is reverted and informs other services  
+    Pivot Transaction - go/no-go point in saga.if pivot transaction commit then run until completion, it can become niether compensable or retryable transaciton
+	Retry Transaction - follow pivot transaciton and guranteed for success.
+    
+    Saga Implementation 
+    a. Choreography 
+	    Successfull scanerio : Service 1 -> Message Broker -> Service 2 -> MB -> Service 3 
+		Failed Scanerio : Service 1 -> Message Broker -> Service 2 - Failes -> emits message to MB -> Service 1 to revert 
+		
+		Advantages : 
+		
+		good for simple few services 
+		
+		Disadvantages : 
+		
+		can be confusing when adding new steps 
+		Cyclic Dependency risk 
+		Integration Testing is difficult 
+		
+    b. orchestration 	
+        
+	   a. Co-Ordinator or Orchestration to co-ordinator the transaction 
+
+		Advantages : 
+		
+		good for complex workflows and many services 
+		suitable when there is control over all participants and control over the flow of activities 
+		no cyclic dependency 
+		clear seperation of concern 
+		
+		Disadvantages : 
+		
+		additional design complexity 
+		addition point of failure 
+		
+Communication between Services : Design
+
+     3 ways can communicate
+
+     HTTP
+	 RPC
+	 Message 
+	 
+	 Synchronous 
+		Easy to Implement,test,debug and Blocking(Slow) due to waiting for response
+	 
+	 Asychronous
+	 
+	 Difficult due to message broker
+	 Difficult to test,debug but fast response time  
+	 
+	 Two ways we can achieve : 
+	  a. Message Based 
+	  b. callback 
+	 
+Integration : Design 
+
+    1. API Gateway : 
+	
+	   Advantages
+	    
+	   a. Aggregating data from multiple services.
+       b. Adress cross cutting concerns like security,logging,load balanching , caching,circuit breaker 
+       c. Request/Response transformation
+
+       Disadvantages :
+
+       Extra application 
+       Increased complexity of overall application	   
+	
+	2. Aggregator :
+
+       Transforming the reponse as per the need of client by calling different services - composite micro-service
+
+        a. branch pattern - s1 -> s2 -> s3 but s1 call s4 (message)
+        b. chained pattern - synchronous call  		
+ 
+    3. Client Side UI composition - In front end we can have micro front end 
+ 
+Observability : Design 
+
+     1. Log Aggregation
+	    combine all logs in one place
+		
+	    Tool : Splunk, ELK , graylog, fluentd
+	 
+	 2. Distributed tracing 
+	 
+	    Tool : Zipkin(Sleuth), Jaegar, openTracing
+	     
+	 3. Performance
+		
+		Performace of response with the individual microservice :
+		
+		tools : uptrends, dotcom-monitor,dynatrace 
+	 
+	 4. Health 
+	 
+	    health of the individual services
+		
+		tools : spring boot actuator 
+	    
+Cross Cutting Concern : Design 
+
+     1. Circuit Breaker | Fault Tolerant :
+	 
+	 2. Service Registry and Discovery 
+	 
+	 3. Load Balancer
+	 
+	 4. Configuration Management  
+	 
+Deployment : Design 
+
+     VM and Container : 
+	 
+	    VM - virtualise the hardware to run multiple OS instances - Virtualise hardware 
+		   - Designed by running software on top of physical server to emulate particular hardware system
+		   Hypervisor - creates and run VM's and sits between VM and host OS, virtual machine monitor 
+		
         		
+		Container - Virtualise OS, sits between physical server and its Host OS.
+		
+	1. Multiple Service Instance per host 
+
+    2. Service Instance per host
+
+
+    Deployment Patterns : 
+
+	* ROlling - 
+
+*         Canary - Based on Geography topic diverting the traffic 
+
+*         Blue Green - 
+		
+
 
  
-Communication between Services 
-Integration 
-Deployment 
-Observability 
-Cross Cutting Concern 
+
 
 
 
