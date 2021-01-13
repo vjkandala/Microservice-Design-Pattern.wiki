@@ -199,6 +199,8 @@ Database : Design
 		
 		additional design complexity 
 		addition point of failure 
+
+https://www.vinsguru.com/architectural-pattern-orchestration-saga-pattern-implementation-using-kafka/
 		
 Communication between Services : Design
 
