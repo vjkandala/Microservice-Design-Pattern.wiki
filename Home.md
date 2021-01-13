@@ -113,6 +113,14 @@ Database : Design
 	
 	Product and Order services will seperate DB but for Query will have seperate DB 
 
+        https://www.vinsguru.com/cqrs-pattern-microservice-design-patterns/
+
+        @ConditionOnProperty(name = "app.write.enabled", havingValue = "false") -- Read
+
+        @ConditionOnProperty(name = "app.write.enabled", havingValue = "false") -- Write
+       
+        So based on a property, we change if the app is going to behave like a read-only node or write-only node. It gives us the ability to run multiple instances of an app with different modes. I can have 1 instance of my app which does the writing while I can have multiple instances of my app just for serving the read requests. They can be scaled in-out independently. We can place them behind a load balancer / proxy like nginx – so that READ / WRITE requests could be forwarded to appropriate instances using path based routing or some other mechanism. 
+
 3. Data Consistency - Has two parts : Eventual and Strong 
     
 	https://www.youtube.com/watch?v=SI9Ocb691ps&list=PLq3uEqRnr_2EDsuxPboP9_WtVRR_TaMrF&index=12
